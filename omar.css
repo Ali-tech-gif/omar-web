@@ -1,0 +1,45 @@
+body { margin: 0; font-family: 'Cairo', sans-serif; transition: 0.3s; } /* إزالة الهوامش الخارجية وتطبيق خط القاهرة وحركة ناعمة */
+
+.control-bar { background: #0f172a; color: white; padding: 12px; display: flex; justify-content: center; align-items: center; gap: 15px; position: sticky; top: 0; z-index: 100; } /* تنسيق الشريط العلوي وتثبيته في أعلى الشاشة */
+.switch-btn { background: #0284c7; color: white; border: none; padding: 8px 20px; border-radius: 50px; font-weight: bold; font-family: 'Cairo'; cursor: pointer; } /* تنسيق زر التبديل الدائري الأزرق */
+
+/* ================= تنسيقات الإصدار الأول (بسيط وتقليدي) ================= */
+.version-1 { background: #f4f6f9; color: #334155; padding-bottom: 40px; } /* خلفية رمادية فاتحة ولون نص هادئ للإصدار الأول */
+.version-1 .navbar { background: white; padding: 15px 5%; display: flex; justify-content: space-between; border-bottom: 1px solid #ddd; } /* شريط تنقل أبيض بسيط بخط سفلي رمادي */
+.version-1 .nav-links { list-style: none; display: flex; gap: 15px; margin: 0; } /* وضع روابط التنقل بجانب بعضها بدون نقاط */
+.version-1 .nav-links a { text-decoration: none; color: #555; } /* إزالة الخط من تحت الروابط وتلوينها بالرمادي */
+.version-1 .hero { background: #e2e8f0; padding: 35px 20px; text-align: center; } /* قسم ترحيبي رمادي بسيط في المنتصف */
+.version-1 .search-box input { width: 70%; max-width: 400px; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-family: 'Cairo'; } /* مربع بحث تقليدي بحواف شبه مربعة */
+.version-1 .cards-container { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin: 30px auto; max-width: 1000px; } /* ترتيب الكروت في صف أفقي متجاوب */
+.version-1 .card { background: white; padding: 20px; width: 260px; border: 1px solid #ddd; border-radius: 8px; text-align: center; } /* شكل الكارت البسيط بإطار رفيع بدون ظلال */
+.version-1 .icon-box { font-size: 30px; } /* حجم الأيقونة داخل الكارت */
+.version-1 .btn { background: #475569; color: white; border: none; padding: 8px 18px; border-radius: 6px; font-family: 'Cairo'; cursor: pointer; margin-top: 10px; } /* زر رمادي تقليدي */
+.version-1 .reviews { max-width: 850px; margin: 30px auto; padding: 25px; background: white; border-radius: 8px; text-align: center; border: 1px solid #ddd; } /* صندوق قسم الاستبيان البسيط */
+
+/* ================= تنسيقات الإصدار الثاني (المحدّث والمبهر) ================= */
+.version-2 { background: #f8fafc; color: #1e293b; padding-bottom: 50px; } /* خلفية ناصعة ونصوص كحلي داكن للإصدار المحدث */
+.version-2 .navbar { background: white; padding: 15px 5%; display: flex; justify-content: space-between; box-shadow: 0 2px 10px rgba(0,0,0,0.05); } /* شريط تنقل بظل خفيف أنيق */
+.version-2 .logo { font-weight: 900; color: #1e3a8a; font-size: 20px; } /* تكبير وتلوين شعار المنصة بالأزرق الملكي */
+.version-2 .nav-links { list-style: none; display: flex; gap: 20px; margin: 0; } /* ترتيب الروابط بمسافات مريحة */
+.version-2 .nav-links a { text-decoration: none; color: #475569; font-weight: bold; } /* جعل خط الروابط عريضاً وواضحاً */
+.version-2 .hero { background: linear-gradient(135deg, #0f172a, #1e3a8a, #0284c7); color: white; padding: 55px 20px; text-align: center; border-radius: 0 0 35px 35px; } /* بانر ترحيبي بتدرج لوني فخم وحواف سفلية دائرية */
+.version-2 .search-box input { width: 80%; max-width: 480px; padding: 14px 20px; border: none; border-radius: 50px; font-family: 'Cairo'; font-size: 15px; outline: none; margin-top: 15px; } /* مربع بحث دائري كبير ومريح للعين */
+.version-2 .cards-container { display: flex; gap: 25px; justify-content: center; flex-wrap: wrap; margin: 40px auto; max-width: 1050px; } /* حاوية الكروت بمسافات واسعة */
+.version-2 .card { background: white; padding: 30px 20px; width: 270px; border-radius: 18px; box-shadow: 0 10px 25px rgba(0,0,0,0.06); text-align: center; transition: 0.3s; } /* كارت بحواف دائرية وظل ناعم */
+.version-2 .card:hover { transform: translateY(-10px); box-shadow: 0 20px 30px rgba(2, 132, 199, 0.2); } /* حركة رفع الكارت للأعلى مع ظل أزرق عند وقوف الماوس */
+.version-2 .icon-box { font-size: 38px; background: #e0f2fe; width: 65px; height: 65px; line-height: 65px; border-radius: 16px; margin: 0 auto 15px auto; } /* وضع الأيقونة داخل مربع أزرق سماوي أنيق */
+.version-2 .btn { background: linear-gradient(45deg, #0284c7, #06b6d4); color: white; border: none; padding: 10px 24px; border-radius: 10px; font-weight: bold; font-family: 'Cairo'; cursor: pointer; margin-top: 12px; } /* زر بتدرج لوني فيروزي جذاب */
+.version-2 .reviews { max-width: 900px; margin: 40px auto; padding: 35px; background: white; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); text-align: center; } /* صندوق الاستبيان المحدث بظل وحواف دائرية */
+
+/* ================= تنسيق الجدول والنافذة المنبثقة ================= */
+.stat-badge { background: #dcfce7; color: #166534; padding: 6px 16px; border-radius: 50px; font-weight: bold; font-size: 13px; } /* شارة خضراء توضح مرحلة الفحص Check */
+.survey-btn { background: #10b981 !important; margin-bottom: 20px; } /* تلوين زر الاستبيان باللون الأخضر المميز */
+.pro-table { width: 100%; border-collapse: collapse; margin-top: 15px; text-align: center; } /* تنسيق الجدول ليأخذ العرض الكامل بدون فراغات */
+.pro-table th { background: #1e3a8a; color: white; padding: 12px; } /* تلوين رأس الجدول بالأزرق الداكن */
+.pro-table td { padding: 12px; border-bottom: 1px solid #eee; } /* تنسيق خلايا البيانات بخط فاصل خفيف */
+.pill-v2 { background: #e0f2fe; color: #0284c7; padding: 4px 12px; border-radius: 50px; font-weight: bold; font-size: 13px; } /* كبسولة ملونة لتمييز اسم الإصدار */
+
+.modal { display: none; position: fixed; z-index: 200; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); justify-content: center; align-items: center; } /* إخفاء النافذة المنبثقة افتراضياً وتغطية الشاشة بخلفية داكنة عند فتحها */
+.modal-content { background: white; padding: 25px; border-radius: 16px; width: 90%; max-width: 450px; position: relative; text-align: center; } /* الصندوق الأبيض للنافذة المنبثقة في منتصف الشاشة */
+.close-btn { position: absolute; top: 10px; left: 15px; font-size: 25px; cursor: pointer; } /* مكان وشكل زر الإغلاق (X) */
+.code-input, .form-select { padding: 10px; width: 85%; border: 1px solid #ccc; border-radius: 8px; font-family: 'Cairo'; margin: 8px 0; } /* تنسيق خانات الإدخال والقوائم المنسدلة داخل النوافذ */
