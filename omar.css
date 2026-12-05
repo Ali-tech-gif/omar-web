@@ -43,3 +43,11 @@ body { margin: 0; font-family: 'Cairo', sans-serif; transition: 0.3s; } /* إز�
 .modal-content { background: white; padding: 25px; border-radius: 16px; width: 90%; max-width: 450px; position: relative; text-align: center; } /* الصندوق الأبيض للنافذة المنبثقة في منتصف الشاشة */
 .close-btn { position: absolute; top: 10px; left: 15px; font-size: 25px; cursor: pointer; } /* مكان وشكل زر الإغلاق (X) */
 .code-input, .form-select { padding: 10px; width: 85%; border: 1px solid #ccc; border-radius: 8px; font-family: 'Cairo'; margin: 8px 0; } /* تنسيق خانات الإدخال والقوائم المنسدلة داخل النوافذ */
+/* تنسيق التجاوب مع شاشات الموبايل (Responsive Design) */
+@media (max-width: 768px) {
+    .control-bar { flex-direction: column; gap: 8px; font-size: 14px; }
+    .version-2 .hero h1 { font-size: 24px; }
+    .version-2 .card, .version-1 .card { width: 85%; }
+    .version-2 .reviews, .version-1 .reviews { width: 85%; padding: 20px 10px; }
+    .pro-table th, .pro-table td { font-size: 13px; padding: 8px 4px; }
+}
