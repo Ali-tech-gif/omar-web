@@ -300,9 +300,26 @@ border-top: 1px solid rgba(255,255,255,0.1);
 .close-icon { position: absolute; top: 12px; left: 18px; font-size: 26px; cursor: pointer; color: #94a3b8; }
 .code-input, .form-select { padding: 12px; width: 85%; border: 1px solid #475569; background: #0f172a; color: white; border-radius: 10px; font-family: 'Cairo'; margin: 8px 0; text-align: center; font-size: 14px; }
 @media (max-width: 768px) {
-.control-bar { justify-content: center; }
-.version-2 .nav-links { display: none; }
-.version-2 .hero h1 { font-size: 25px; }
-.version-2 .card, .version-1 .card, .step-box { width: 88%; }
-.version-2 .reviews-section, .version-1 .reviews-section { width: 88%; }
+    .control-bar { justify-content: center; padding: 10px; }
+    .version-2 .nav-links { display: none; }
+    .version-2 .hero { padding: 45px 15px 65px 15px; }
+    .version-2 .hero h1 { font-size: 24px; }
+    
+    /* جعل الإحصائيات الثلاثة جنب بعض في صف واحد أنيق على الموبايل */
+    .stats-grid { gap: 8px; padding: 0 12px; margin-top: -35px; margin-bottom: 30px; }
+    .stat-card { min-width: 0; padding: 14px 6px; border-radius: 14px; }
+    .stat-num { font-size: 19px; }
+    .stat-label { font-size: 11px; }
+
+    /* جعل الكروت والخطوات بحجم مريح ومتناسق */
+    .version-2 .cards-container { gap: 15px; padding: 0 15px; }
+    
+    .version-2 .card { width: calc(50% - 10px); padding: 22px 10px; box-sizing: border-box; }
+    .version-2 .card h3 { font-size: 15px; }
+    .version-2 .card p { font-size: 12px; }
+    .version-2 .action-btn { padding: 8px 14px; font-size: 12px; }
+
+    .step-box { width: 100%; max-width: 360px; padding: 20px; }
+    .version-2 .reviews-section, .version-1 .reviews-section { width: 88%; padding: 25px 15px; }
 }
+
