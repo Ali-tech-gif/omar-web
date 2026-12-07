@@ -1,129 +1,209 @@
-:root {
-    --bg-main: #f8fafc;
-    --bg-card: #ffffff;
-    --text-main: #0f172a;
-    --text-sub: #475569;
-    --border-color: #e2e8f0;
-}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أكاديمية المستقبل | الجيل الجديد من منصات التعلم</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="omar.css">
+</head>
+<body class="dark-mode">
 
-/* متغيرات الوضع الليلي المبهر */
-body.dark-mode {
-    --bg-main: #0b1120;
-    --bg-card: #1e293b;
-    --text-main: #f8fafc;
-    --text-sub: #94a3b8;
-    --border-color: #334155;
-}
+    <!-- شريط التحكم العلوي للجنة -->
+    <div class="control-bar">
+        <div class="status-badge">
+            <span class="pulse-dot"></span>
+            <span>وضع العرض: <strong id="status-text">الإصدار 2.0 (PDCA) ⚡</strong></span>
+        </div>
+        <div class="control-btns">
+            <button class="upgrade-btn" onclick="toggleVersion()">مقارنة بالإصدار 1.0 🔄</button>
+            <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">☀️ نهاري</button>
+        </div>
+    </div>
 
-body { margin: 0; font-family: 'Cairo', sans-serif; transition: 0.4s; background: var(--bg-main); color: var(--text-main); }
+    <div id="main-page" class="version-2">
+        
+        <!-- شريط التنقل -->
+        <nav class="navbar">
+            <div class="logo">🎓 أكاديمية المستقبل <span class="vip-badge">ULTRA</span></div>
+            <ul class="nav-links">
+                <li><a href="#services">الخدمات</a></li>
+                <li><a href="#steps">كيف نعمل؟</a></li>
+                <li><a href="#reviews">الاستبيان</a></li>
+                <li><a href="https://workers.dev" target="_blank" class="real-project-link">مشروعنا التجاري ↗</a></li>
+            </ul>
+        </nav>
 
-/* شريط التحكم العلوي */
-.control-bar {
-    background: #090d16; color: white; padding: 12px 5%;
-    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
-    position: sticky; top: 0; z-index: 1000; border-bottom: 2px solid #f59e0b;
-}
-.control-actions { display: flex; gap: 10px; }
-.switch-btn { background: linear-gradient(45deg, #f59e0b, #fbbf24); color: #000; border: none; padding: 8px 20px; border-radius: 50px; font-weight: 900; font-family: 'Cairo'; cursor: pointer; transition: 0.3s; }
-.switch-btn:hover { transform: scale(1.05); box-shadow: 0 0 15px rgba(245, 158, 11, 0.5); }
-.dark-btn { background: #1e293b; color: #38bdf8; border: 1px solid #38bdf8; padding: 8px 16px; border-radius: 50px; font-weight: bold; font-family: 'Cairo'; cursor: pointer; }
+        <!-- القسم الترحيبي -->
+        <header class="hero">
+            <span class="hero-pill">✨ تطبيق عملي لمنهجية التحسين المستمر PDCA</span>
+            <h1>مستقبلك الدراسي يبدأ بتجربة مستخدم ذكية</h1>
+            <p>منصة تعليمية متكاملة صُممت لتقليل التشتت، تسريع الوصول للمعلومة، وتوفير راحة بصرية فائقة.</p>
+            
+            <div class="search-wrapper">
+                <input type="text" id="searchInput" onkeyup="searchCards()" 
+                       placeholder="🔍 ابحث فوراً (جدول، ملخصات، نتائج، مدرسين، اختبارات)...">
+            </div>
 
-/* ================= الإصدار 1.0 (الأساسي) ================= */
-.version-1 { padding-bottom: 40px; }
-.version-1 .navbar { background: var(--bg-card); padding: 15px 5%; display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-color); }
-.version-1 .nav-links { list-style: none; display: flex; gap: 15px; margin: 0; }
-.version-1 .nav-links a { text-decoration: none; color: var(--text-sub); }
-.version-1 .hero { background: #e2e8f0; color: #1e293b; padding: 35px 20px; text-align: center; }
-.version-1 .hero-pill, .version-1 .filter-pills, .version-1 .stats-bar, .version-1 .card-badge, .version-1 .pro-tag { display: none; }
-.version-1 .search-box input { width: 70%; max-width: 400px; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-family: 'Cairo'; }
-.version-1 .cards-container { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin: 30px auto; max-width: 1000px; }
-.version-1 .card { background: var(--bg-card); padding: 20px; width: 260px; border: 1px solid var(--border-color); border-radius: 8px; text-align: center; }
-.version-1 .icon-box { font-size: 30px; }
-.version-1 .btn { background: #475569; color: white; border: none; padding: 8px 18px; border-radius: 6px; font-family: 'Cairo'; cursor: pointer; margin-top: 10px; }
-.version-1 .reviews { max-width: 850px; margin: 30px auto; padding: 25px; background: var(--bg-card); border-radius: 8px; text-align: center; border: 1px solid var(--border-color); }
+            <!-- فلاتر التصنيف السريعة -->
+            <div class="filter-bar">
+                <button class="filter-btn active" onclick="filterCards('all', this)">الكل (6)</button>
+                <button class="filter-btn" onclick="filterCards('study', this)">المذاكرة والملازم</button>
+                <button class="filter-btn" onclick="filterCards('exams', this)">الامتحانات والنتائج</button>
+                <button class="filter-btn" onclick="filterCards('support', this)">الدعم والمتابعة</button>
+            </div>
+        </header>
 
-/* ================= الإصدار 2.0 (الفخم والمبهر) ================= */
-.version-2 { padding-bottom: 60px; }
-.version-2 .navbar { background: var(--bg-card); padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
-.version-2 .logo { font-weight: 900; font-size: 22px; display: flex; align-items: center; gap: 8px; }
-.pro-tag { background: linear-gradient(45deg, #f59e0b, #fbbf24); color: #000; font-size: 11px; padding: 2px 8px; border-radius: 6px; font-weight: 900; }
-.version-2 .nav-links { list-style: none; display: flex; gap: 25px; margin: 0; }
-.version-2 .nav-links a { text-decoration: none; color: var(--text-main); font-weight: 700; transition: 0.3s; }
-.version-2 .nav-links a:hover { color: #f59e0b; }
+        <!-- شريط الإحصائيات -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-num">+15,000</span>
+                <span class="stat-label">طالب نشط يومياً</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-num">+450</span>
+                <span class="stat-label">ملخص وبنك أسئلة</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-num">96%</span>
+                <span class="stat-label">نسبة رضا المستخدمين</span>
+            </div>
+        </section>
 
-.version-2 .hero {
-    background: linear-gradient(135deg, #090d16 0%, #1e3a8a 60%, #0284c7 100%);
-    color: white; padding: 65px 20px 80px 20px; text-align: center; border-radius: 0 0 45px 45px;
-    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.3);
-}
-.hero-pill { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); padding: 6px 18px; border-radius: 50px; font-size: 13px; font-weight: bold; }
-.version-2 .hero h1 { font-size: 38px; margin: 15px 0 10px 0; font-weight: 900; }
-.version-2 .hero p { color: #cbd5e1; font-size: 17px; max-width: 600px; margin: 0 auto 25px auto; }
+        <!-- قسم الخدمات (6 كروت حقيقية) -->
+        <section id="services" class="cards-container">
+            
+            <div class="card" data-cat="study">
+                <span class="card-tag tag-gold">الأكثر طلباً</span>
+                <div class="icon-ring">📅</div>
+                <h3>جدول الحصص التفاعلي</h3>
+                <p>تنظيم ذكي لمواعيد الحصص والمراجعات النهائية بتنبيهات بصرية واضحة.</p>
+                <button class="action-btn" onclick="openModal('schedule')">استعراض الجدول ←</button>
+            </div>
 
-.version-2 .search-box input {
-    width: 85%; max-width: 520px; padding: 15px 25px; border: none; border-radius: 50px;
-    font-family: 'Cairo'; font-size: 15px; outline: none; box-shadow: 0 15px 30px rgba(0,0,0,0.25);
-}
+            <div class="card" data-cat="study">
+                <span class="card-tag tag-cyan">محدّث 2026</span>
+                <div class="icon-ring">📚</div>
+                <h3>بنك الملخصات المركزة</h3>
+                <p>وصول بضغطة زر واحدة لأقوى الملازم ونماذج الامتحانات المحلولة.</p>
+                <button class="action-btn" onclick="openModal('books')">تحميل الملخصات ←</button>
+            </div>
 
-/* أزرار الفلترة السريعة */
-.filter-pills { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
-.filter-btn { background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.2); padding: 8px 20px; border-radius: 50px; font-family: 'Cairo'; cursor: pointer; font-weight: bold; transition: 0.3s; }
-.filter-btn.active, .filter-btn:hover { background: #f59e0b; color: #000; border-color: #f59e0b; }
+            <div class="card" data-cat="exams">
+                <span class="card-tag tag-green">تقييم فوري</span>
+                <div class="icon-ring">🏆</div>
+                <h3>بوابة النتائج الذكية</h3>
+                <p>استعلم عن درجاتك وتقديرك العام فوراً باستخدام كود الطالب.</p>
+                <button class="action-btn" onclick="openModal('results')">استعلم الآن ←</button>
+            </div>
 
-/* شريط الإحصائيات العائم */
-.stats-bar {
-    display: flex; justify-content: space-around; background: var(--bg-card); max-width: 800px;
-    margin: -35px auto 45px auto; padding: 20px; border-radius: 20px;
-    box-shadow: 0 15px 35px rgba(0,0,0,0.1); border: 1px solid var(--border-color); text-align: center;
-}
-.stat-item strong { display: block; font-size: 26px; color: #f59e0b; font-weight: 900; }
-.stat-item span { color: var(--text-sub); font-size: 14px; }
+            <div class="card" data-cat="exams">
+                <span class="card-tag tag-gold">تفاعلي</span>
+                <div class="icon-ring">⏱️</div>
+                <h3>اختبارات إلكترونية سريعة</h3>
+                <p>اختبر مستواك في كل مادة مع تصحيح فوري وتحديد نقاط القوة والضعف.</p>
+                <button class="action-btn" onclick="openModal('quiz')">ابدأ اختباراً ←</button>
+            </div>
 
-/* الكروت الاحترافية */
-.version-2 .cards-container { display: flex; gap: 25px; justify-content: center; flex-wrap: wrap; margin: 20px auto; max-width: 1100px; padding: 0 20px; }
-.version-2 .card {
-    background: var(--bg-card); padding: 35px 25px; width: 275px; border-radius: 22px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.06); border: 1px solid var(--border-color);
-    text-align: center; position: relative; transition: 0.3s;
-}
-.version-2 .card:hover { transform: translateY(-12px); border-color: #f59e0b; box-shadow: 0 25px 40px rgba(245, 158, 11, 0.15); }
+            <div class="card" data-cat="support">
+                <span class="card-tag tag-cyan">نخبة المعلمين</span>
+                <div class="icon-ring">👨‍🏫</div>
+                <h3>دليل المعلمين والمحاضرات</h3>
+                <p>تصفح السيرة الذاتية للمدرسين ومواعيد البث المباشر لكل مادة.</p>
+                <button class="action-btn" onclick="openModal('teachers')">عرض المعلمين ←</button>
+            </div>
 
-.card-badge { position: absolute; top: 15px; right: 15px; padding: 4px 12px; border-radius: 50px; font-size: 11px; font-weight: bold; }
-.badge-gold { background: #fef3c7; color: #b45309; }
-.badge-blue { background: #e0f2fe; color: #0369a1; }
-.badge-green { background: #dcfce7; color: #15803d; }
+            <div class="card" data-cat="support">
+                <span class="card-tag tag-green">متاح 24/7</span>
+                <div class="icon-ring">💬</div>
+                <h3>المساعد الدراسي الذكي</h3>
+                <p>اسأل في أي جزئية في المنهج واحصل على شرح مبسط في ثوانٍ.</p>
+                <button class="action-btn" onclick="openModal('ai')">تحدث مع المساعد ←</button>
+            </div>
 
-.version-2 .icon-box { font-size: 38px; background: rgba(2, 132, 199, 0.1); width: 70px; height: 70px; line-height: 70px; border-radius: 20px; margin: 10px auto 15px auto; }
-.version-2 .btn {
-    background: linear-gradient(45deg, #0284c7, #06b6d4); color: white; border: none;
-    padding: 12px 26px; border-radius: 12px; font-weight: bold; font-family: 'Cairo'; cursor: pointer; margin-top: 15px; transition: 0.3s;
-}
-.version-2 .btn:hover { transform: scale(1.05); }
+        </section>
 
-/* قسم الاستبيان */
-.version-2 .reviews { max-width: 920px; margin: 50px auto 0 auto; padding: 40px 25px; background: var(--bg-card); border-radius: 24px; border: 1px solid var(--border-color); box-shadow: 0 15px 35px rgba(0,0,0,0.06); text-align: center; }
-.stat-badge { background: #dcfce7; color: #166534; padding: 6px 18px; border-radius: 50px; font-weight: bold; font-size: 13px; }
-.survey-btn { background: linear-gradient(45deg, #10b981, #059669) !important; text-decoration: none; display: inline-block; }
-.counter-text { color: #10b981; font-weight: bold; margin-top: 12px; }
+        <!-- قسم خطوات رحلتك في المنصة -->
+        <section id="steps" class="steps-section">
+            <h2>كيف تبدأ رحلة تفوقك في 3 خطوات؟</h2>
+            <div class="steps-grid">
+                <div class="step-box">
+                    <span class="step-num">1</span>
+                    <h4>اختر مادتك</h4>
+                    <p>استخدم البحث الفوري أو الفلاتر للوصول للمادة في ثانية.</p>
+                </div>
+                <div class="step-box">
+                    <span class="step-num">2</span>
+                    <h4>ذاكر وتدرب</h4>
+                    <p>حمّل الملخص المركز وحل الاختبار الإلكتروني التفاعلي.</p>
+                </div>
+                <div class="step-box">
+                    <span class="step-num">3</span>
+                    <h4>تابع مستواك</h4>
+                    <p>استعلم عن نتيجتك وتطورك المستمر عبر بوابة النتائج.</p>
+                </div>
+            </div>
+        </section>
 
-.table-wrapper { width: 100%; overflow-x: auto; margin-top: 20px; }
-.pro-table { width: 100%; border-collapse: collapse; text-align: center; }
-.pro-table th { background: #1e3a8a; color: white; padding: 14px; }
-.pro-table td { padding: 14px; border-bottom: 1px solid var(--border-color); }
-.pill-v2 { background: #e0f2fe; color: #0284c7; padding: 4px 12px; border-radius: 50px; font-weight: bold; font-size: 13px; }
+        <!-- قسم الاستبيان الميداني الفوري -->
+        <section id="reviews" class="reviews-section">
+            <span class="check-pill">📊 مرحلة الفحص والقياس (Check)</span>
+            <h2>آراء وتقييمات الزوار واللجنة لحظة بلحظة</h2>
+            <p>اكتب اسمك ورأيك وتقييمك ليظهر فوراً في الجدول أمام الجميع:</p>
+            
+            <button onclick="openModal('survey')" class="survey-cta">
+               شارك برأيك الآن ليظهر فوراً 📝
+            </button>
 
-/* النافذة المنبثقة */
-.modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); justify-content: center; align-items: center; }
-.modal-content { background: var(--bg-card); color: var(--text-main); padding: 30px; border-radius: 20px; width: 90%; max-width: 450px; position: relative; text-align: center; border: 1px solid var(--border-color); }
-.close-btn { position: absolute; top: 12px; left: 18px; font-size: 26px; cursor: pointer; }
-.code-input { padding: 10px; width: 80%; border: 1px solid #ccc; border-radius: 8px; font-family: 'Cairo'; margin: 10px 0; }
+            <div id="liveCounter" class="live-counter">
+                ✅ إجمالي المشاركين في الاستبيان: <strong id="voteCount">15</strong> مشارك
+            </div>
 
-/* تجاوب مع الموبايل */
-@media (max-width: 768px) {
-    .control-bar { justify-content: center; text-align: center; }
-    .version-2 .hero h1 { font-size: 26px; }
-    .stats-bar { width: 85%; gap: 10px; }
-    .version-2 .card, .version-1 .card { width: 85%; }
-    .version-2 .reviews, .version-1 .reviews { width: 85%; }
-}
+            <div class="table-box">
+                <table class="glass-table">
+                    <thead>
+                        <tr>
+                            <th>اسم المشارك</th>
+                            <th>الإصدار المختار</th>
+                            <th>التقييم</th>
+                            <th>الرأي والتعليق</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reviewsBody">
+                        <tr>
+                            <td><strong>أ. محمود (معلم حاسب)</strong></td>
+                            <td><span class="v2-badge">الإصدار 2.0 ⚡</span></td>
+                            <td>⭐⭐⭐⭐⭐ (5/5)</td>
+                            <td>"تصميم عالمي مريح للعين وسرعة خرافية في الوصول"</td>
+                        </tr>
+                        <tr>
+                            <td><strong>سارة أحمد (طالبة)</strong></td>
+                            <td><span class="v2-badge">الإصدار 2.0 ⚡</span></td>
+                            <td>⭐⭐⭐⭐⭐ (5/5)</td>
+                            <td>"الوضع الليلي والفلاتر السريعة نقلوا الموقع لحتة تانية"</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- تذييل الصفحة -->
+        <footer class="site-footer">
+            <p>🎓 <strong>أكاديمية المستقبل</strong> — مشروع مادة البرمجة والذكاء الاصطناعي (تطبيق UX/UI & PDCA)</p>
+            <p class="footer-sub">تم التصميم والتطوير بأحدث معايير تجربة المستخدم المتجاوبة مع جميع الشاشات</p>
+        </footer>
+
+    </div>
+
+    <!-- النافذة التفاعلية -->
+    <div id="appModal" class="modal">
+        <div class="modal-box">
+            <span class="close-icon" onclick="closeModal()">&times;</span>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
 
