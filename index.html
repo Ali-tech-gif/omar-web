@@ -3,135 +3,203 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>أكاديمية المستقبل - تجربة UX/UI متكاملة</title>
+    <title>أكاديمية المستقبل | الجيل الجديد من منصات التعلم</title>
     <link href="https://googleapis.com" rel="stylesheet">
     <link rel="stylesheet" href="omar.css">
 </head>
-<body>
+<body class="dark-mode">
 
-    <!-- شريط التحكم العلوي الفخم -->
+    <!-- شريط التحكم العلوي للجنة -->
     <div class="control-bar">
-        <div class="control-info">
-            <span>الحالة: <strong id="status-text">الإصدار 1.0 (الأساسي)</strong></span>
+        <div class="status-badge">
+            <span class="pulse-dot"></span>
+            <span>وضع العرض: <strong id="status-text">الإصدار 2.0 (PDCA) ⚡</strong></span>
         </div>
-        <div class="control-actions">
-            <button class="switch-btn" onclick="toggleVersion()">ترقية للإصدار 2.0 (PDCA) 🚀</button>
-            <button class="dark-btn" onclick="toggleDarkMode()" id="darkBtn">🌙 وضع ليلي</button>
+        <div class="control-btns">
+            <button class="upgrade-btn" onclick="toggleVersion()">مقارنة بالإصدار 1.0 🔄</button>
+            <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">☀️ نهاري</button>
         </div>
     </div>
 
-    <div id="main-page" class="version-1">
+    <div id="main-page" class="version-2">
         
+        <!-- شريط التنقل -->
         <nav class="navbar">
-            <div class="logo">🎓 أكاديمية المستقبل <span class="pro-tag">PRO</span></div>
+            <div class="logo">🎓 أكاديمية المستقبل <span class="vip-badge">ULTRA</span></div>
             <ul class="nav-links">
-                <li><a href="#services">الخدمات الذكية</a></li>
-                <li><a href="#reviews">الاستبيان المباشر</a></li>
+                <li><a href="#services">الخدمات</a></li>
+                <li><a href="#steps">كيف نعمل؟</a></li>
+                <li><a href="#reviews">الاستبيان</a></li>
+                <li><a href="https://workers.dev" target="_blank" class="real-project-link">مشروعنا التجاري ↗</a></li>
             </ul>
         </nav>
 
+        <!-- القسم الترحيبي -->
         <header class="hero">
-            <span class="hero-pill">✨ الجيل الجديد من المنصات التعليمية</span>
-            <h1>نظم مذاكرتك واوصل لأعلى الدرجات</h1>
-            <p>تصميم مبني على دراسات تجربة المستخدم (UX/UI) لتقليل التشتت وزيادة التركيز.</p>
+            <span class="hero-pill">✨ تطبيق عملي لمنهجية التحسين المستمر PDCA</span>
+            <h1>مستقبلك الدراسي يبدأ بتجربة مستخدم ذكية</h1>
+            <p>منصة تعليمية متكاملة صُممت لتقليل التشتت، تسريع الوصول للمعلومة، وتوفير راحة بصرية فائقة.</p>
             
-            <div class="search-box">
-                <input type="text" id="searchInput" onkeyup="searchCards()" placeholder="🔍 ابحث عن خدمة (جدول، ملخصات، نتائج)...">
+            <div class="search-wrapper">
+                <input type="text" id="searchInput" onkeyup="searchCards()" 
+                       placeholder="🔍 ابحث فوراً (جدول، ملخصات، نتائج، مدرسين، اختبارات)...">
             </div>
 
-            <!-- أزرار الفلترة السريعة (مستوحاة من موقعك الاحترافي!) -->
-            <div class="filter-pills">
-                <button class="filter-btn active" onclick="filterCategory('all', this)">الكل</button>
-                <button class="filter-btn" onclick="filterCategory('study', this)">المذاكرة والجداول</button>
-                <button class="filter-btn" onclick="filterCategory('exams', this)">الامتحانات والنتائج</button>
+            <!-- فلاتر التصنيف السريعة -->
+            <div class="filter-bar">
+                <button class="filter-btn active" onclick="filterCards('all', this)">الكل (6)</button>
+                <button class="filter-btn" onclick="filterCards('study', this)">المذاكرة والملازم</button>
+                <button class="filter-btn" onclick="filterCards('exams', this)">الامتحانات والنتائج</button>
+                <button class="filter-btn" onclick="filterCards('support', this)">الدعم والمتابعة</button>
             </div>
         </header>
 
         <!-- شريط الإحصائيات -->
-        <section class="stats-bar">
-            <div class="stat-item"><strong>+15,000</strong><span>طالب نشط</span></div>
-            <div class="stat-item"><strong>98%</strong><span>سرعة الوصول</span></div>
-            <div class="stat-item"><strong>4.9/5</strong><span>تقييم المستخدمين</span></div>
+        <section class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-num">+15,000</span>
+                <span class="stat-label">طالب نشط يومياً</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-num">+450</span>
+                <span class="stat-label">ملخص وبنك أسئلة</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-num">96%</span>
+                <span class="stat-label">نسبة رضا المستخدمين</span>
+            </div>
         </section>
 
-        <!-- قسم الخدمات التفاعلية -->
+        <!-- قسم الخدمات (6 كروت حقيقية) -->
         <section id="services" class="cards-container">
             
-            <div class="card" data-category="study">
-                <span class="card-badge badge-gold">الأكثر استخداماً</span>
-                <div class="icon-box">📅</div>
-                <h3>جدول الحصص الذكي</h3>
-                <p>تصفح مواعيد حصصك اليومية وتنبيهات المراجعات بوضوح تام.</p>
-                <button class="btn" onclick="openService('schedule')">عرض الجدول</button>
+            <div class="card" data-cat="study">
+                <span class="card-tag tag-gold">الأكثر طلباً</span>
+                <div class="icon-ring">📅</div>
+                <h3>جدول الحصص التفاعلي</h3>
+                <p>تنظيم ذكي لمواعيد الحصص والمراجعات النهائية بتنبيهات بصرية واضحة.</p>
+                <button class="action-btn" onclick="openModal('schedule')">استعراض الجدول ←</button>
             </div>
 
-            <div class="card" data-category="study">
-                <span class="card-badge badge-blue">محدّث 2026</span>
-                <div class="icon-box">📚</div>
-                <h3>بنك الملخصات النهائية</h3>
-                <p>حمّل ملخصات المواد ونماذج الامتحانات المحلولة بضغطة زر.</p>
-                <button class="btn" onclick="openService('books')">تحميل الملخصات</button>
+            <div class="card" data-cat="study">
+                <span class="card-tag tag-cyan">محدّث 2026</span>
+                <div class="icon-ring">📚</div>
+                <h3>بنك الملخصات المركزة</h3>
+                <p>وصول بضغطة زر واحدة لأقوى الملازم ونماذج الامتحانات المحلولة.</p>
+                <button class="action-btn" onclick="openModal('books')">تحميل الملخصات ←</button>
             </div>
 
-            <div class="card" data-category="exams">
-                <span class="card-badge badge-green">فوري</span>
-                <div class="icon-box">🏆</div>
-                <h3>نتائج التقييمات</h3>
-                <p>تابع مستواك الدراسي واعرف درجاتك في الاختبارات فوراً.</p>
-                <button class="btn" onclick="openService('results')">استعلم الآن</button>
+            <div class="card" data-cat="exams">
+                <span class="card-tag tag-green">تقييم فوري</span>
+                <div class="icon-ring">🏆</div>
+                <h3>بوابة النتائج الذكية</h3>
+                <p>استعلم عن درجاتك وتقديرك العام فوراً باستخدام كود الطالب.</p>
+                <button class="action-btn" onclick="openModal('results')">استعلم الآن ←</button>
+            </div>
+
+            <div class="card" data-cat="exams">
+                <span class="card-tag tag-gold">تفاعلي</span>
+                <div class="icon-ring">⏱️</div>
+                <h3>اختبارات إلكترونية سريعة</h3>
+                <p>اختبر مستواك في كل مادة مع تصحيح فوري وتحديد نقاط القوة والضعف.</p>
+                <button class="action-btn" onclick="openModal('quiz')">ابدأ اختباراً ←</button>
+            </div>
+
+            <div class="card" data-cat="support">
+                <span class="card-tag tag-cyan">نخبة المعلمين</span>
+                <div class="icon-ring">👨‍🏫</div>
+                <h3>دليل المعلمين والمحاضرات</h3>
+                <p>تصفح السيرة الذاتية للمدرسين ومواعيد البث المباشر لكل مادة.</p>
+                <button class="action-btn" onclick="openModal('teachers')">عرض المعلمين ←</button>
+            </div>
+
+            <div class="card" data-cat="support">
+                <span class="card-tag tag-green">متاح 24/7</span>
+                <div class="icon-ring">💬</div>
+                <h3>المساعد الدراسي الذكي</h3>
+                <p>اسأل في أي جزئية في المنهج واحصل على شرح مبسط في ثوانٍ.</p>
+                <button class="action-btn" onclick="openModal('ai')">تحدث مع المساعد ←</button>
             </div>
 
         </section>
 
-        <!-- قسم الاستبيان المباشر -->
-        <section id="reviews" class="reviews">
-            <span class="stat-badge">📊 نتائج الاستبيان الميداني (مرحلة Check)</span>
-            <h2>آراء وتقييمات الزوار واللجنة</h2>
-            <p>شارك برأيك في الاستبيان ليتم تسجيل مشاركتك فوراً:</p>
+        <!-- قسم خطوات رحلتك في المنصة -->
+        <section id="steps" class="steps-section">
+            <h2>كيف تبدأ رحلة تفوقك في 3 خطوات؟</h2>
+            <div class="steps-grid">
+                <div class="step-box">
+                    <span class="step-num">1</span>
+                    <h4>اختر مادتك</h4>
+                    <p>استخدم البحث الفوري أو الفلاتر للوصول للمادة في ثانية.</p>
+                </div>
+                <div class="step-box">
+                    <span class="step-num">2</span>
+                    <h4>ذاكر وتدرب</h4>
+                    <p>حمّل الملخص المركز وحل الاختبار الإلكتروني التفاعلي.</p>
+                </div>
+                <div class="step-box">
+                    <span class="step-num">3</span>
+                    <h4>تابع مستواك</h4>
+                    <p>استعلم عن نتيجتك وتطورك المستمر عبر بوابة النتائج.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم الاستبيان الميداني الفوري -->
+        <section id="reviews" class="reviews-section">
+            <span class="check-pill">📊 مرحلة الفحص والقياس (Check)</span>
+            <h2>آراء وتقييمات الزوار واللجنة لحظة بلحظة</h2>
+            <p>اكتب اسمك ورأيك وتقييمك ليظهر فوراً في الجدول أمام الجميع:</p>
             
-            <a href="https://google.com" 
-               target="_blank" 
-               onclick="countSurvey()" 
-               class="btn survey-btn">
-               شارك برأيك الآن في الاستبيان 📝
-            </a>
+            <button onclick="openModal('survey')" class="survey-cta">
+               شارك برأيك الآن ليظهر فوراً 📝
+            </button>
 
-            <p id="surveyCounter" class="counter-text">
-                ✅ إجمالي المشاركين في الاستبيان حتى الآن: <span id="countNum">15</span> مشارك
-            </p>
+            <div id="liveCounter" class="live-counter">
+                ✅ إجمالي المشاركين في الاستبيان: <strong id="voteCount">15</strong> مشارك
+            </div>
 
-            <div class="table-wrapper">
-                <table class="pro-table">
+            <div class="table-box">
+                <table class="glass-table">
                     <thead>
                         <tr>
-                            <th>الإصدار المفضل</th>
+                            <th>اسم المشارك</th>
+                            <th>الإصدار المختار</th>
                             <th>التقييم</th>
-                            <th>رأي المشارك</th>
+                            <th>الرأي والتعليق</th>
                         </tr>
                     </thead>
                     <tbody id="reviewsBody">
                         <tr>
-                            <td><span class="pill-v2">الإصدار 2.0 ✨</span></td>
+                            <td><strong>أ. محمود (معلم حاسب)</strong></td>
+                            <td><span class="v2-badge">الإصدار 2.0 ⚡</span></td>
                             <td>⭐⭐⭐⭐⭐ (5/5)</td>
-                            <td>"تصميم فخم ومريح جداً للعين وسهل الاستخدام"</td>
+                            <td>"تصميم عالمي مريح للعين وسرعة خرافية في الوصول"</td>
                         </tr>
                         <tr>
-                            <td><span class="pill-v2">الإصدار 2.0 ✨</span></td>
+                            <td><strong>سارة أحمد (طالبة)</strong></td>
+                            <td><span class="v2-badge">الإصدار 2.0 ⚡</span></td>
                             <td>⭐⭐⭐⭐⭐ (5/5)</td>
-                            <td>"الوضع الليلي والفلاتر السريعة ممتازة"</td>
+                            <td>"الوضع الليلي والفلاتر السريعة نقلوا الموقع لحتة تانية"</td>
                         </tr>
                     </tbody>
                 </table>
             </div>
         </section>
 
+        <!-- تذييل الصفحة -->
+        <footer class="site-footer">
+            <p>🎓 <strong>أكاديمية المستقبل</strong> — مشروع مادة البرمجة والذكاء الاصطناعي (تطبيق UX/UI & PDCA)</p>
+            <p class="footer-sub">تم التصميم والتطوير بأحدث معايير تجربة المستخدم المتجاوبة مع جميع الشاشات</p>
+        </footer>
+
     </div>
 
-    <!-- النافذة المنبثقة -->
-    <div id="serviceModal" class="modal">
-        <div class="modal-content">
-            <span class="close-btn" onclick="closeModal()">&times;</span>
-            <div id="modalBody"></div>
+    <!-- النافذة التفاعلية -->
+    <div id="appModal" class="modal">
+        <div class="modal-box">
+            <span class="close-icon" onclick="closeModal()">&times;</span>
+            <div id="modalContent"></div>
         </div>
     </div>
 
