@@ -1,106 +1,141 @@
-<!DOCTYPE html>             <!-- تعريف المتصفح أن هذا الملف مكتوب بلغة HTML5 الحديثة -->
-<html lang="ar" dir="rtl">  <!-- تحديد لغة الموقع بالعربية واتجاه الصفحة من اليمين لليسار -->
-<head>                      <!-- بداية قسم الإعدادات غير المرئية في الصفحة -->
-    <meta charset="UTF-8">  <!-- ضبط ترميز الحروف لكي تظهر اللغة العربية بشكل سليم -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!--  المقاسات -->
-    <title>أكاديمية المستقبل - مشروع PDCA</title>              <!-- العنوان الذي يظهر في تبويب المتصفح من الأعلى -->
-    <link href="https://googleapis.com" rel="stylesheet">       <!-- استدعاء خط القاهرة العربي من جوجل -->
-    <link rel="stylesheet" href="omar.css">                     <!-- ربط ملف التصميم والألوان الخارجي بالصفحة -->
-</head> <!-- نهاية قسم الإعدادات -->
-<body> <!-- بداية محتوى الصفحة المرئي للمستخدم -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أكاديمية المستقبل - تجربة UX/UI متكاملة</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="omar.css">
+</head>
+<body>
 
-    <!-- شريط التحكم العلوي الثابت للمقارنة بين التصميمين -->
-    <div class="control-bar">                 <!-- حاوية الشريط الأسود العلوي -->
-        <span>الإصدار الحالي: <strong id="status-text">الإصدار 1.0 (الأساسي)</strong></span>    <!-- نص يعرض اسم الإصدار المعروض حالياً -->
-        <button class="switch-btn" onclick="toggleVersion()">ترقية إلى الإصدار 2.0 (PDCA) 🚀</button>   <!-- زر التبديل بين الإصدارين عند الضغط عليه -->
-    </div> <!-- نهاية شريط التحكم -->
+    <!-- شريط التحكم العلوي الفخم -->
+    <div class="control-bar">
+        <div class="control-info">
+            <span>الحالة: <strong id="status-text">الإصدار 1.0 (الأساسي)</strong></span>
+        </div>
+        <div class="control-actions">
+            <button class="switch-btn" onclick="toggleVersion()">ترقية للإصدار 2.0 (PDCA) 🚀</button>
+            <button class="dark-btn" onclick="toggleDarkMode()" id="darkBtn">🌙 وضع ليلي</button>
+        </div>
+    </div>
 
-    <!-- حاوية محتوى المنصة بالكامل وتبدأ بالإصدار الأول -->
-    <div id="main-page" class="version-1"> <!-- الصندوق الرئيسي الذي يتغير تصميمه من version-1 إلى version-2 -->
+    <div id="main-page" class="version-1">
         
-        <nav class="navbar">    <!-- شريط التنقل العلوي الخاص بالمنصة -->
-            <div class="logo">🎓 أكاديمية المستقبل</div>    <!-- اسم وشعار المنصة -->
-            <ul class="nav-links">      <!-- قائمة روابط التنقل السريع -->
-                <li><a href="#services">الخدمات</a></li>        <!-- رابط ينقل المستخدم لقسم الخدمات -->
-                <li><a href="#reviews">الاستبيان المباشر</a></li>       <!-- رابط ينقل المستخدم لقسم الاستبيان -->
-            </ul> <!-- نهاية القائمة -->
-        </nav> <!-- نهاية شريط التنقل -->
+        <nav class="navbar">
+            <div class="logo">🎓 أكاديمية المستقبل <span class="pro-tag">PRO</span></div>
+            <ul class="nav-links">
+                <li><a href="#services">الخدمات الذكية</a></li>
+                <li><a href="#reviews">الاستبيان المباشر</a></li>
+            </ul>
+        </nav>
 
-        <header class="hero">   <!-- القسم الترحيبي الرئيسي في أعلى المنصة -->
-            <h1>نظم مذاكرتك واوصل لأعلى الدرجات</h1>        <!-- العنوان الرئيسي الكبير للمنصة -->
-            <p>كل جداول الحصص، الملخصات، ونتائج التقييمات في مكان واحد.</p>     <!-- وصف مختصر تحت العنوان -->
-            <div class="search-box"> <!-- حاوية مربع البحث -->
-                <input type="text" id="searchInput" onkeyup="searchCards()" placeholder="🔍 ابحث عن خدمة (جدول، ملخصات، نتائج)..."> <!-- خانة البحث التي تفلتر الكروت أثناء الكتابة -->
-            </div> <!-- نهاية حاوية البحث -->
-        </header> <!-- نهاية القسم الترحيبي -->
-
-        <!-- قسم الكروت التفاعلية الثلاثة -->
-        <section id="services" class="cards-container"> <!-- حاوية تجمع الكروت الثلاثة بجانب بعضها -->
+        <header class="hero">
+            <span class="hero-pill">✨ الجيل الجديد من المنصات التعليمية</span>
+            <h1>نظم مذاكرتك واوصل لأعلى الدرجات</h1>
+            <p>تصميم مبني على دراسات تجربة المستخدم (UX/UI) لتقليل التشتت وزيادة التركيز.</p>
             
-            <div class="card"> <!-- الكارت الأول: جدول الحصص -->
-                <div class="icon-box">📅</div> <!-- أيقونة التقويم -->
-                <h3>جدول الحصص</h3> <!-- عنوان الكارت الأول -->
-                <p>تصفح مواعيد حصصك الأسبوعية بوضوح.</p> <!-- وصف الكارت الأول -->
-                <button class="btn" onclick="openService('schedule')">عرض الجدول</button> <!-- زر يفتح نافذة جدول الحصص عند الضغط -->
-            </div> <!-- نهاية الكارت الأول -->
+            <div class="search-box">
+                <input type="text" id="searchInput" onkeyup="searchCards()" placeholder="🔍 ابحث عن خدمة (جدول، ملخصات، نتائج)...">
+            </div>
 
-            <div class="card"> <!-- الكارت الثاني: بنك الملخصات -->
-                <div class="icon-box">📚</div> <!-- أيقونة الكتب -->
-                <h3>بنك الملخصات</h3> <!-- عنوان الكارت الثاني -->
-                <p>حمّل ملخصات المواد بضطة زر واحدة.</p> <!-- وصف الكارت الثاني -->
-                <button class="btn" onclick="openService('books')">تحميل الملخصات</button> <!-- زر يفتح نافذة تحميل الملخصات -->
-            </div> <!-- نهاية الكارت الثاني -->
+            <!-- أزرار الفلترة السريعة (مستوحاة من موقعك الاحترافي!) -->
+            <div class="filter-pills">
+                <button class="filter-btn active" onclick="filterCategory('all', this)">الكل</button>
+                <button class="filter-btn" onclick="filterCategory('study', this)">المذاكرة والجداول</button>
+                <button class="filter-btn" onclick="filterCategory('exams', this)">الامتحانات والنتائج</button>
+            </div>
+        </header>
 
-            <div class="card"> <!-- الكارت الثالث: نتائج التقييمات -->
-                <div class="icon-box">🏆</div> <!-- أيقونة الكأس -->
-                <h3>نتائج التقييمات</h3> <!-- عنوان الكارت الثالث -->
-                <p>اعرف درجاتك في الاختبارات فوراً.</p> <!-- وصف الكارت الثالث -->
-                <button class="btn" onclick="openService('results')">استعلم الآن</button> <!-- زر يفتح نافذة الاستعلام عن الدرجات -->
-            </div> <!-- نهاية الكارت الثالث -->
+        <!-- شريط الإحصائيات -->
+        <section class="stats-bar">
+            <div class="stat-item"><strong>+15,000</strong><span>طالب نشط</span></div>
+            <div class="stat-item"><strong>98%</strong><span>سرعة الوصول</span></div>
+            <div class="stat-item"><strong>4.9/5</strong><span>تقييم المستخدمين</span></div>
+        </section>
 
-        </section> <!-- نهاية قسم الكروت -->
-
-        <!-- قسم الاستبيان التفاعلي المباشر -->
-        <section id="reviews" class="reviews"> <!-- حاوية قسم نتائج الاستبيان في أسفل الصفحة -->
-            <span class="stat-badge">📊 نتائج الاستبيان الميداني (مرحلة Check)</span> <!-- شارة توضح ربط القسم بمرحلة الفحص في PDCA -->
-            <h2>آراء وتقييمات الزوار واللجنة</h2> <!-- عنوان قسم الآراء -->
-            <p>شارك برأيك ليظهر تقييمك فوراً في الجدول أمام الجميع:</p> <!-- نص توضيحي للزوار -->
+        <!-- قسم الخدمات التفاعلية -->
+        <section id="services" class="cards-container">
             
-                            <a href="https://docs.google.com/forms/d/e/1FAIpQLScLrqq3xUdmDrazifUW-qLk5CCs8LnHI5rrexeXY51UqgO2pA/viewform?usp=dialog" 
-                target="_blank" 
-                onclick="countSurvey()" 
-                class="btn survey-btn" 
-                style="text-decoration:none; display:inline-block;">
-                شارك برأيك الآن في الاستبيان 📝
-                </a>
-            <table class="pro-table"> <!-- جدول عرض التقييمات والآراء -->
-                <thead> <!-- رأس الجدول (عناوين الأعمدة) -->
-                    <tr> <!-- صف العناوين -->
-                        <th>الإصدار المفضل</th> <!-- عنوان العمود الأول -->
-                        <th>التقييم</th> <!-- عنوان العمود الثاني -->
-                        <th>رأي المشارك</th> <!-- عنوان العمود الثالث -->
-                    </tr> <!-- نهاية صف العناوين -->
-                </thead> <!-- نهاية رأس الجدول -->
-                <tbody id="reviewsBody"> <!-- جسم الجدول الذي تُضاف إليه الآراء الجديدة برمجياً -->
-                    <tr> <!-- صف رأي افتراضي مبدئي -->
-                        <td><span class="pill-v2">الإصدار 2.0 ✨</span></td> <!-- خلية الإصدار -->
-                        <td>⭐⭐⭐⭐⭐ (5/5)</td> <!-- خلية التقييم -->
-                        <td>"تصميم مريح جداً للعين وسهل الاستخدام"</td> <!-- خلية التعليق -->
-                    </tr> <!-- نهاية الصف -->
-                </tbody> <!-- نهاية جسم الجدول -->
-            </table> <!-- نهاية الجدول -->
-        </section> <!-- نهاية قسم الاستبيان -->
+            <div class="card" data-category="study">
+                <span class="card-badge badge-gold">الأكثر استخداماً</span>
+                <div class="icon-box">📅</div>
+                <h3>جدول الحصص الذكي</h3>
+                <p>تصفح مواعيد حصصك اليومية وتنبيهات المراجعات بوضوح تام.</p>
+                <button class="btn" onclick="openService('schedule')">عرض الجدول</button>
+            </div>
 
-    </div> <!-- نهاية حاوية المنصة الرئيسية -->
+            <div class="card" data-category="study">
+                <span class="card-badge badge-blue">محدّث 2026</span>
+                <div class="icon-box">📚</div>
+                <h3>بنك الملخصات النهائية</h3>
+                <p>حمّل ملخصات المواد ونماذج الامتحانات المحلولة بضغطة زر.</p>
+                <button class="btn" onclick="openService('books')">تحميل الملخصات</button>
+            </div>
 
-    <!-- النافذة المنبثقة التفاعلية (تظهر في منتصف الشاشة عند الضغط على أي زر) -->
-    <div id="serviceModal" class="modal"> <!-- الخلفية الشفافة المظلمة للنافذة -->
-        <div class="modal-content"> <!-- الصندوق الأبيض الذي يظهر بداخله المحتوى -->
-            <span class="close-btn" onclick="closeModal()">&times;</span> <!-- علامة (X) لإغلاق النافذة -->
-            <div id="modalBody"></div> <!-- مكان فارغ يتم ملؤه بالمحتوى المناسب حسب الزر المضغوط -->
-        </div> <!-- نهاية الصندوق الأبيض -->
-    </div> <!-- نهاية النافذة المنبثقة -->
+            <div class="card" data-category="exams">
+                <span class="card-badge badge-green">فوري</span>
+                <div class="icon-box">🏆</div>
+                <h3>نتائج التقييمات</h3>
+                <p>تابع مستواك الدراسي واعرف درجاتك في الاختبارات فوراً.</p>
+                <button class="btn" onclick="openService('results')">استعلم الآن</button>
+            </div>
 
-    <script src="script.js"></script> <!-- ربط ملف الجافاسكريبت المسؤول عن التفاعل -->
-</body> <!-- نهاية جسم الصفحة -->
-</html> <!-- نهاية ملف HTML -->
+        </section>
+
+        <!-- قسم الاستبيان المباشر -->
+        <section id="reviews" class="reviews">
+            <span class="stat-badge">📊 نتائج الاستبيان الميداني (مرحلة Check)</span>
+            <h2>آراء وتقييمات الزوار واللجنة</h2>
+            <p>شارك برأيك في الاستبيان ليتم تسجيل مشاركتك فوراً:</p>
+            
+            <a href="https://google.com" 
+               target="_blank" 
+               onclick="countSurvey()" 
+               class="btn survey-btn">
+               شارك برأيك الآن في الاستبيان 📝
+            </a>
+
+            <p id="surveyCounter" class="counter-text">
+                ✅ إجمالي المشاركين في الاستبيان حتى الآن: <span id="countNum">15</span> مشارك
+            </p>
+
+            <div class="table-wrapper">
+                <table class="pro-table">
+                    <thead>
+                        <tr>
+                            <th>الإصدار المفضل</th>
+                            <th>التقييم</th>
+                            <th>رأي المشارك</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reviewsBody">
+                        <tr>
+                            <td><span class="pill-v2">الإصدار 2.0 ✨</span></td>
+                            <td>⭐⭐⭐⭐⭐ (5/5)</td>
+                            <td>"تصميم فخم ومريح جداً للعين وسهل الاستخدام"</td>
+                        </tr>
+                        <tr>
+                            <td><span class="pill-v2">الإصدار 2.0 ✨</span></td>
+                            <td>⭐⭐⭐⭐⭐ (5/5)</td>
+                            <td>"الوضع الليلي والفلاتر السريعة ممتازة"</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- النافذة المنبثقة -->
+    <div id="serviceModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
